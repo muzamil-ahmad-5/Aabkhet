@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Irrigation Calculator – AabKhet</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <nav class="navbar navbar-expand-lg navbar-aabkhet sticky-top">
+    <div class="container">
+      <a class="navbar-brand navbar-brand-logo" href="../index.html">
+        <span class="brand-icon-box"><i class="fa-solid fa-droplet"></i></span>
+        <span>AabKhet</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+          <li class="nav-item">
+            <a class="nav-link" href="../index.html" data-i18n="nav_home">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="irrigation.html" data-i18n="nav_irrigation">Irrigation Calculator</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="converter.html" data-i18n="nav_converter">Unit Converter</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="crops.html" data-i18n="nav_crops">Crop Information</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="quiz.html" data-i18n="nav_quiz">Agriculture Quiz</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="water-tracker.html" data-i18n="nav_tracker">Water Tracker</a>
+          </li>
+        </ul>
+
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn lang-btn-en active">English</button>
+          <button type="button" class="lang-btn lang-btn-ur">اردو</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== PAGE HEADER ==================== -->
+  <header class="page-header">
+    <div class="container">
+      <h1 data-i18n="page_irrigation_title">Smart Irrigation Calculator</h1>
+      <p data-i18n="page_irrigation_sub">Enter field, crop, soil, and weather details for an educational irrigation assessment.</p>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container pb-4">
+    <div class="row g-4">
+
+      <!-- Left Column: Irrigation Assessment Form -->
+      <div class="col-lg-7">
+        <div class="aabkhet-card">
+          <h2 class="h5 mb-3"><i class="fa-solid fa-sliders me-2 text-success"></i>Field &amp; Weather Details</h2>
+
+          <div id="irrigationMessage"></div>
+
+          <form id="irrigationForm" novalidate>
+            <div class="row g-3">
+
+              <!-- 1. Crop Type -->
+              <div class="col-md-6">
+                <label for="cropType" class="form-label" data-i18n="lbl_crop_type">Crop Type</label>
+                <select id="cropType" class="form-select" required>
+                  <option value="">-- Select Crop --</option>
+                  <option value="Wheat">Wheat</option>
+                  <option value="Cotton">Cotton</option>
+                  <option value="Maize">Maize</option>
+                </select>
+              </div>
+
+              <!-- 2. Soil Type -->
+              <div class="col-md-6">
+                <label for="soilType" class="form-label" data-i18n="lbl_soil_type">Soil Type</label>
+                <select id="soilType" class="form-select" required>
+                  <option value="">-- Select Soil --</option>
+                  <option value="Sandy">Sandy</option>
+                  <option value="Clay">Clay</option>
+                  <option value="Loamy">Loamy</option>
+                </select>
+              </div>
+
+              <!-- 3. Field Area & Unit -->
+              <div class="col-md-6">
+                <label for="fieldArea" class="form-label" data-i18n="lbl_field_area">Field Area</label>
+                <div class="input-group">
+                  <input type="number" id="fieldArea" class="form-control" placeholder="e.g., 5" min="0.1" step="0.1" required>
+                  <select id="areaUnit" class="form-select" style="max-width: 125px;">
+                    <option value="Acres">Acres</option>
+                    <option value="Hectares">Hectares</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- 7. Soil Moisture -->
+              <div class="col-md-6">
+                <label for="soilMoisture" class="form-label" data-i18n="lbl_soil_moisture">Soil Moisture Level</label>
+                <select id="soilMoisture" class="form-select" required>
+                  <option value="">-- Select Moisture --</option>
+                  <option value="Low">Low (Dry soil)</option>
+                  <option value="Medium">Medium (Moderately moist)</option>
+                  <option value="High">High (Wet soil)</option>
+                </select>
+              </div>
+
+              <!-- Weather Insights Sub-section -->
+              <div class="col-12 mt-4" id="weather-insights">
+                <div class="p-3 rounded-3 border bg-light">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h3 class="h6 mb-0 text-success"><i class="fa-solid fa-cloud-sun-rain me-2"></i>Weather Insights (Manual Entry)</h3>
+                    <span class="badge bg-white text-dark border">API-Ready Structure</span>
+                  </div>
+                  <p class="small text-muted mb-3">
+                    Enter your local weather observations manually below. These values are not fetched from a live weather service, and the code structure is prepared for future Weather API integration.
+                  </p>
+
+                  <div class="row g-3">
+                    <!-- 4. Temperature -->
+                    <div class="col-md-4">
+                      <label for="temperature" class="form-label" data-i18n="lbl_temperature">Temperature (°C)</label>
+                      <input type="number" id="temperature" class="form-control" placeholder="e.g., 32" min="-5" max="55" step="0.5" required>
+                    </div>
+
+                    <!-- 5. Humidity -->
+                    <div class="col-md-4">
+                      <label for="humidity" class="form-label" data-i18n="lbl_humidity">Humidity (%)</label>
+                      <input type="number" id="humidity" class="form-control" placeholder="e.g., 45" min="0" max="100" step="1" required>
+                    </div>
+
+                    <!-- 6. Recent Rainfall -->
+                    <div class="col-md-4">
+                      <label for="rainfall" class="form-label" data-i18n="lbl_rainfall">Recent Rainfall (mm)</label>
+                      <input type="number" id="rainfall" class="form-control" placeholder="e.g., 0" min="0" max="500" step="0.5" required>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 8. Last Irrigation Date -->
+              <div class="col-md-6">
+                <label for="lastIrrigation" class="form-label" data-i18n="lbl_last_irrigation">Last Irrigation Date</label>
+                <input type="date" id="lastIrrigation" class="form-control" required>
+              </div>
+
+              <!-- Submit & Reset Buttons -->
+              <div class="col-12 d-flex flex-wrap gap-2 mt-3">
+                <button type="submit" class="btn btn-aabkhet-primary">
+                  <i class="fa-solid fa-magnifying-glass-chart me-2"></i><span data-i18n="btn_analyze_irrigation">Analyze Irrigation Requirements</span>
+                </button>
+                <button type="button" id="resetIrrigationBtn" class="btn btn-aabkhet-outline">
+                  <i class="fa-solid fa-rotate-left me-2"></i><span data-i18n="btn_clear_form">Clear Form</span>
+                </button>
+              </div>
+
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right Column: Result Card & Educational Disclaimer -->
+      <div class="col-lg-5">
+        <div class="aabkhet-card mb-4" id="irrigationResultCard">
+          <h2 class="h5 mb-3"><i class="fa-solid fa-clipboard-check me-2 text-success"></i>Irrigation Assessment Result</h2>
+
+          <!-- Initial Placeholder before user submits -->
+          <div id="resultPlaceholder" class="text-center py-4 text-muted">
+            <i class="fa-solid fa-seedling fa-2x text-success mb-2"></i>
+            <p class="mb-0">Fill out the field and weather form on the left and click <strong>Analyze Irrigation Requirements</strong> to view your assessment.</p>
+          </div>
+
+          <!-- Dynamic Result Content (hidden until analyzed) -->
+          <div id="resultContent" class="d-none">
+            <div class="result-highlight-box mb-3">
+              <div class="small text-uppercase fw-bold text-success mb-1">Irrigation Assessment</div>
+              <h3 class="h5 mb-1" id="resAssessmentTitle">-</h3>
+              <p class="mb-0 small fw-medium" id="resNextAction">-</p>
+            </div>
+
+            <ul class="list-group list-group-flush mb-3">
+              <li class="list-group-item px-0 d-flex justify-content-between">
+                <span class="text-muted">Selected Crop:</span>
+                <strong id="resCrop">-</strong>
+              </li>
+              <li class="list-group-item px-0 d-flex justify-content-between">
+                <span class="text-muted">Field Area:</span>
+                <strong id="resArea">-</strong>
+              </li>
+              <li class="list-group-item px-0 d-flex justify-content-between">
+                <span class="text-muted">Soil Condition:</span>
+                <strong id="resSoil">-</strong>
+              </li>
+              <li class="list-group-item px-0 d-flex justify-content-between">
+                <span class="text-muted">Last Irrigation:</span>
+                <strong id="resLastDate">-</strong>
+              </li>
+              <li class="list-group-item px-0">
+                <span class="text-muted d-block mb-1">Weather Summary:</span>
+                <strong id="resWeather" class="small">-</strong>
+              </li>
+            </ul>
+
+            <div class="p-3 rounded-3 bg-light border mb-3">
+              <h4 class="h6 text-success mb-1"><i class="fa-solid fa-lightbulb me-1"></i>Explanation of the Result</h4>
+              <p class="small text-muted mb-0" id="resExplanation">-</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mandatory Educational Disclaimer -->
+        <div class="disclaimer-box">
+          <strong><i class="fa-solid fa-triangle-exclamation me-1"></i>Disclaimer:</strong>
+          These recommendations are educational estimates based on simplified rules. Actual irrigation requirements depend on local soil conditions, crop growth stage and agricultural expert guidance.
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer-aabkhet">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h5><i class="fa-solid fa-droplet me-2"></i>AabKhet</h5>
+          <p class="small text-light mb-2" data-i18n="footer_tagline">Smart Water Management for Better Farming.</p>
+          <p class="small text-light opacity-75 mb-0" data-i18n="footer_project_note">
+            First-Semester University ICT Project — Designed for small and medium-sized farmers in Punjab, Pakistan.
+          </p>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h5>Quick Navigation</h5>
+          <ul class="list-unstyled mb-0">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="irrigation.html">Irrigation Calculator</a></li>
+            <li><a href="converter.html">Unit Converter</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h5>Learning &amp; Tracking</h5>
+          <ul class="list-unstyled mb-0">
+            <li><a href="crops.html">Crop Information</a></li>
+            <li><a href="quiz.html">Agriculture Quiz</a></li>
+            <li><a href="water-tracker.html">Water Usage Tracker</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-light opacity-25 my-4">
+      <div class="text-center small opacity-75">
+        &copy; 2026 AabKhet – Smart Irrigation &amp; Water Management System. Educational ICT Project.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Shared JS -->
+  <script src="../js/main.js"></script>
+  <!-- Irrigation Calculator JS -->
+  <script src="../js/irrigation.js"></script>
+</body>
+</html>

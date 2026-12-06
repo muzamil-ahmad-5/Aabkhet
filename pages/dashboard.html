@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – AabKhet</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <nav class="navbar navbar-expand-lg navbar-aabkhet sticky-top">
+    <div class="container">
+      <a class="navbar-brand navbar-brand-logo" href="../index.html">
+        <span class="brand-icon-box"><i class="fa-solid fa-droplet"></i></span>
+        <span>AabKhet</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+          <li class="nav-item">
+            <a class="nav-link" href="../index.html" data-i18n="nav_home">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="irrigation.html" data-i18n="nav_irrigation">Irrigation Calculator</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="converter.html" data-i18n="nav_converter">Unit Converter</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="crops.html" data-i18n="nav_crops">Crop Information</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="quiz.html" data-i18n="nav_quiz">Agriculture Quiz</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="water-tracker.html" data-i18n="nav_tracker">Water Tracker</a>
+          </li>
+        </ul>
+
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn lang-btn-en active">English</button>
+          <button type="button" class="lang-btn lang-btn-ur">اردو</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== PAGE HEADER ==================== -->
+  <header class="page-header">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <h1 data-i18n="page_dashboard_title">Farm Water Dashboard</h1>
+        <p data-i18n="page_dashboard_sub">Overview of water usage, crop distribution, and recent irrigation records.</p>
+      </div>
+      <div>
+        <a href="water-tracker.html" class="btn btn-aabkhet-secondary">
+          <i class="fa-solid fa-plus me-2"></i>Add Water Record
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== DASHBOARD CONTENT ==================== -->
+  <main class="container pb-4" id="dashboardRoot">
+
+    <!-- Data Source Clarity Banner -->
+    <div class="alert alert-success d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4" id="dataStatusBanner">
+      <div class="d-flex align-items-center gap-2">
+        <i class="fa-solid fa-circle-info fs-5"></i>
+        <span id="dataStatusText">Loading dashboard data...</span>
+      </div>
+      <div class="form-check form-switch m-0">
+        <input class="form-check-input" type="checkbox" id="toggleSampleData" checked>
+        <label class="form-check-label fw-medium" for="toggleSampleData">Include Sample Demo Data</label>
+      </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row g-4 mb-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="aabkhet-card h-100">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <p class="text-muted small mb-1">Total Fields</p>
+              <h2 class="h3 mb-1" id="statTotalFields">0</h2>
+              <small class="text-muted" id="statFieldsNote">Unique fields logged</small>
+            </div>
+            <div class="icon-badge mb-0"><i class="fa-solid fa-map"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="aabkhet-card h-100">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <p class="text-muted small mb-1">Total Water Used</p>
+              <h2 class="h3 mb-1" id="statTotalWater">0 L</h2>
+              <small class="text-muted" id="statWaterNote">Liters recorded</small>
+            </div>
+            <div class="icon-badge mb-0"><i class="fa-solid fa-droplet"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="aabkhet-card h-100">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <p class="text-muted small mb-1">Registered Crops</p>
+              <h2 class="h3 mb-1" id="statRegisteredCrops">0</h2>
+              <small class="text-muted" id="statCropsNote">Distinct crops tracked</small>
+            </div>
+            <div class="icon-badge mb-0"><i class="fa-solid fa-seedling"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="aabkhet-card h-100">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <p class="text-muted small mb-1">Irrigation Activities</p>
+              <h2 class="h3 mb-1" id="statTotalActivities">0</h2>
+              <small class="text-muted" id="statActivitiesNote">User + sample logs</small>
+            </div>
+            <div class="icon-badge mb-0"><i class="fa-solid fa-faucet-drip"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Access Buttons -->
+    <div class="aabkhet-card mb-4">
+      <h2 class="h5 mb-3"><i class="fa-solid fa-bolt me-2 text-success"></i>Quick Access Tools</h2>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="irrigation.html" class="btn btn-aabkhet-primary">
+          <i class="fa-solid fa-calculator me-2"></i>Calculate Irrigation
+        </a>
+        <a href="water-tracker.html" class="btn btn-aabkhet-secondary">
+          <i class="fa-solid fa-plus-circle me-2"></i>Log New Water Record
+        </a>
+        <a href="converter.html" class="btn btn-aabkhet-outline">
+          <i class="fa-solid fa-ruler-combined me-2"></i>Unit Converter
+        </a>
+        <a href="crops.html" class="btn btn-aabkhet-outline">
+          <i class="fa-solid fa-wheat-awn me-2"></i>Crop Guide
+        </a>
+        <a href="quiz.html" class="btn btn-aabkhet-outline">
+          <i class="fa-solid fa-circle-question me-2"></i>Agriculture Quiz
+        </a>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="row g-4 mb-4">
+      <div class="col-lg-7">
+        <div class="aabkhet-card h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 mb-0">Water Consumption (Liters)</h2>
+            <span class="badge bg-light text-dark border">By Irrigation Log</span>
+          </div>
+          <div style="position: relative; height: 290px;">
+            <canvas id="waterConsumptionChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="aabkhet-card h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 mb-0">Crop Distribution (Water Share)</h2>
+            <span class="badge bg-light text-dark border">Liters per Crop</span>
+          </div>
+          <div style="position: relative; height: 290px;">
+            <canvas id="cropDistributionChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Activities & Recent Records -->
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="aabkhet-card h-100">
+          <h2 class="h5 mb-3"><i class="fa-solid fa-clock-rotate-left me-2 text-success"></i>Recent Irrigation Activities</h2>
+          <ul class="list-group list-group-flush" id="recentActivitiesList">
+            <!-- Populated by JavaScript -->
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="aabkhet-card h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 mb-0"><i class="fa-solid fa-table me-2 text-success"></i>Recent Records</h2>
+            <a href="water-tracker.html" class="small fw-semibold text-success">Manage in Water Tracker &rarr;</a>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle table-aabkhet mb-0">
+              <thead>
+                <tr>
+                  <th>Field</th>
+                  <th>Crop</th>
+                  <th>Date</th>
+                  <th>Water (L)</th>
+                  <th>Source</th>
+                </tr>
+              </thead>
+              <tbody id="dashboardRecordsBody">
+                <!-- Populated by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer-aabkhet">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h5><i class="fa-solid fa-droplet me-2"></i>AabKhet</h5>
+          <p class="small text-light mb-2" data-i18n="footer_tagline">Smart Water Management for Better Farming.</p>
+          <p class="small text-light opacity-75 mb-0" data-i18n="footer_project_note">
+            First-Semester University ICT Project — Designed for small and medium-sized farmers in Punjab, Pakistan.
+          </p>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h5>Quick Navigation</h5>
+          <ul class="list-unstyled mb-0">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="irrigation.html">Irrigation Calculator</a></li>
+            <li><a href="converter.html">Unit Converter</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h5>Learning &amp; Tracking</h5>
+          <ul class="list-unstyled mb-0">
+            <li><a href="crops.html">Crop Information</a></li>
+            <li><a href="quiz.html">Agriculture Quiz</a></li>
+            <li><a href="water-tracker.html">Water Usage Tracker</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-light opacity-25 my-4">
+      <div class="text-center small opacity-75">
+        &copy; 2026 AabKhet – Smart Irrigation &amp; Water Management System. Educational ICT Project.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <!-- Shared JS -->
+  <script src="../js/main.js"></script>
+</body>
+</html>
