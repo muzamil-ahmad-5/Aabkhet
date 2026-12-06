@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AabKhet – Smart Irrigation &amp; Water Management System</title>
+
+  <!-- Google Fonts: Poppins & Noto Sans Arabic (for Urdu) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <nav class="navbar navbar-expand-lg navbar-aabkhet sticky-top">
+    <div class="container">
+      <a class="navbar-brand navbar-brand-logo" href="index.html">
+        <span class="brand-icon-box"><i class="fa-solid fa-droplet"></i></span>
+        <span>AabKhet</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html" data-i18n="nav_home">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="pages/dashboard.html" data-i18n="nav_dashboard">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="pages/irrigation.html" data-i18n="nav_irrigation">Irrigation Calculator</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="pages/converter.html" data-i18n="nav_converter">Unit Converter</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="pages/crops.html" data-i18n="nav_crops">Crop Information</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="pages/quiz.html" data-i18n="nav_quiz">Agriculture Quiz</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="pages/water-tracker.html" data-i18n="nav_tracker">Water Tracker</a>
+          </li>
+        </ul>
+
+        <!-- Language Toggle: English | اردو -->
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn lang-btn-en active">English</button>
+          <button type="button" class="lang-btn lang-btn-ur">اردو</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <span class="section-badge" data-i18n="hero_badge">Smart Agriculture for Punjab Farmers</span>
+          <h1 class="hero-title mb-3" data-i18n="hero_title">Smarter Irrigation, Healthier Crops.</h1>
+          <p class="fw-semibold text-success mb-2" data-i18n="hero_tagline">Smart Water Management for Better Farming.</p>
+          <p class="text-muted mb-4" data-i18n="hero_desc">
+            Manage your agricultural water resources intelligently with AabKhet. Explore useful farming tools, monitor water consumption, and make informed irrigation decisions.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="pages/dashboard.html" class="btn btn-aabkhet-primary">
+              <i class="fa-solid fa-chart-line me-2"></i><span data-i18n="btn_explore_dashboard">Explore Dashboard</span>
+            </a>
+            <a href="pages/irrigation.html" class="btn btn-aabkhet-outline">
+              <i class="fa-solid fa-calculator me-2"></i><span data-i18n="btn_calc_irrigation">Calculate Irrigation</span>
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-image-wrapper">
+            <img src="assets/images/hero-farm.jpg" alt="Irrigated agricultural farm field in Punjab, Pakistan">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PLATFORM STATISTICS SECTION ==================== -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 data-i18n="sec_stats_title">Platform Overview</h2>
+        <p class="text-muted mb-0">Built-in decision-support modules included in the AabKhet platform</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-sm-6 col-lg-3">
+          <div class="aabkhet-card hover-lift text-center h-100">
+            <div class="icon-badge mx-auto"><i class="fa-solid fa-toolbox"></i></div>
+            <h3 class="h4 mb-1">6 Tools</h3>
+            <p class="fw-semibold mb-1">Smart Farming Tools</p>
+            <small class="text-muted">Dashboard, calculator, converter, crops, quiz &amp; tracker</small>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="aabkhet-card hover-lift text-center h-100">
+            <div class="icon-badge mx-auto"><i class="fa-solid fa-seedling"></i></div>
+            <h3 class="h4 mb-1">3 Crops</h3>
+            <p class="fw-semibold mb-1">Supported Crops: 3</p>
+            <small class="text-muted">Wheat, Cotton, and Maize tailored for Punjab</small>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="aabkhet-card hover-lift text-center h-100">
+            <div class="icon-badge mx-auto"><i class="fa-solid fa-calculator"></i></div>
+            <h3 class="h4 mb-1">2 Calculators</h3>
+            <p class="fw-semibold mb-1">Agricultural Calculators</p>
+            <small class="text-muted">Rule-based irrigation advisor &amp; local unit converter</small>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="aabkhet-card hover-lift text-center h-100">
+            <div class="icon-badge mx-auto"><i class="fa-solid fa-faucet-drip"></i></div>
+            <h3 class="h4 mb-1">Local Storage</h3>
+            <p class="fw-semibold mb-1">Water Management</p>
+            <small class="text-muted">Save and track field irrigation logs in your browser</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FEATURES SECTION ==================== -->
+  <section class="section-padding bg-white border-top border-bottom">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 data-i18n="sec_features_title">Smart Farming Features</h2>
+        <p class="text-muted" data-i18n="sec_features_sub">Practical tools built to support daily irrigation and farm measurement decisions.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="aabkhet-card hover-lift h-100 d-flex flex-column">
+            <div class="icon-badge"><i class="fa-solid fa-droplet"></i></div>
+            <h3 class="h5">1. Smart Irrigation</h3>
+            <p class="text-muted flex-grow-1">Assess whether your field needs irrigation soon based on crop, soil type, moisture, temperature, and recent rainfall.</p>
+            <a href="pages/irrigation.html" class="fw-semibold text-success">Open Calculator <i class="fa-solid fa-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="aabkhet-card hover-lift h-100 d-flex flex-column">
+            <div class="icon-badge"><i class="fa-solid fa-ruler-combined"></i></div>
+            <h3 class="h5">2. Agricultural Unit Converter</h3>
+            <p class="text-muted flex-grow-1">Easily convert Pakistani land units (Acres, Kanal, Marla), lengths, water volumes, and crop weights.</p>
+            <a href="pages/converter.html" class="fw-semibold text-success">Convert Units <i class="fa-solid fa-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="aabkhet-card hover-lift h-100 d-flex flex-column">
+            <div class="icon-badge"><i class="fa-solid fa-wheat-awn"></i></div>
+            <h3 class="h5">3. Crop Information</h3>
+            <p class="text-muted flex-grow-1">Read practical guides on Wheat, Cotton, and Maize including growing seasons, soil needs, and irrigation care.</p>
+            <a href="pages/crops.html" class="fw-semibold text-success">Explore Crops <i class="fa-solid fa-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="aabkhet-card hover-lift h-100 d-flex flex-column">
+            <div class="icon-badge"><i class="fa-solid fa-cloud-sun-rain"></i></div>
+            <h3 class="h5">4. Weather Insights</h3>
+            <p class="text-muted flex-grow-1">Enter local temperature, humidity, and rainfall manually to factor field weather into irrigation guidance (API-ready design).</p>
+            <a href="pages/irrigation.html#weather-insights" class="fw-semibold text-success">View Weather Insights <i class="fa-solid fa-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="aabkhet-card hover-lift h-100 d-flex flex-column">
+            <div class="icon-badge"><i class="fa-solid fa-clipboard-list"></i></div>
+            <h3 class="h5">5. Water Usage Tracker</h3>
+            <p class="text-muted flex-grow-1">Log irrigation dates, water quantities, and duration per field. Records stay saved in browser Local Storage.</p>
+            <a href="pages/water-tracker.html" class="fw-semibold text-success">Track Water <i class="fa-solid fa-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="aabkhet-card hover-lift h-100 d-flex flex-column">
+            <div class="icon-badge"><i class="fa-solid fa-circle-question"></i></div>
+            <h3 class="h5">6. Agriculture Quiz</h3>
+            <p class="text-muted flex-grow-1">Test and improve your agricultural knowledge with 10 interactive MCQs on crops, soil, and water conservation.</p>
+            <a href="pages/quiz.html" class="fw-semibold text-success">Take the Quiz <i class="fa-solid fa-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HOW IT WORKS SECTION ==================== -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 data-i18n="sec_how_title">How AabKhet Works</h2>
+        <p class="text-muted" data-i18n="sec_how_sub">Four simple steps to evaluate field irrigation needs.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-sm-6 col-lg-3">
+          <div class="aabkhet-card h-100 text-center">
+            <div class="step-number">1</div>
+            <h3 class="h5">Enter Field Information</h3>
+            <p class="text-muted mb-0">Provide your field area in acres or hectares and your last irrigation date.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="aabkhet-card h-100 text-center">
+            <div class="step-number">2</div>
+            <h3 class="h5">Select Crop and Soil</h3>
+            <p class="text-muted mb-0">Choose Wheat, Cotton, or Maize along with Sandy, Clay, or Loamy soil.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="aabkhet-card h-100 text-center">
+            <div class="step-number">3</div>
+            <h3 class="h5">Analyze Weather Conditions</h3>
+            <p class="text-muted mb-0">Input current temperature, humidity, recent rainfall, and soil moisture.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="aabkhet-card h-100 text-center">
+            <div class="step-number">4</div>
+            <h3 class="h5">Receive Irrigation Guidance</h3>
+            <p class="text-muted mb-0">Get an educational assessment, suggested next action, and clear explanation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SUPPORTED CROPS SECTION ==================== -->
+  <section class="section-padding bg-white border-top border-bottom">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 data-i18n="sec_crops_title">Supported Crops in Punjab</h2>
+        <p class="text-muted">Key staple and cash crops supported across AabKhet tools</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="aabkhet-card hover-lift h-100">
+            <img src="assets/images/wheat.jpg" alt="Wheat field in Punjab" class="crop-card-img">
+            <h3 class="h5">Wheat (گندم)</h3>
+            <p class="text-muted">Punjab's primary Rabi food grain crop, requiring careful irrigation at crown root initiation and grain filling stages.</p>
+            <a href="pages/crops.html#wheat-card" class="btn btn-sm btn-aabkhet-outline">View Wheat Guide</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="aabkhet-card hover-lift h-100">
+            <img src="assets/images/cotton.jpg" alt="Cotton plants in Punjab" class="crop-card-img">
+            <h3 class="h5">Cotton (کپاس)</h3>
+            <p class="text-muted">A major Kharif cash crop thriving in warm Punjab plains, sensitive to both drought stress and waterlogging.</p>
+            <a href="pages/crops.html#cotton-card" class="btn btn-sm btn-aabkhet-outline">View Cotton Guide</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="aabkhet-card hover-lift h-100">
+            <img src="assets/images/maize.jpg" alt="Maize crop rows in Punjab" class="crop-card-img">
+            <h3 class="h5">Maize (مکئی)</h3>
+            <p class="text-muted">A versatile grain and fodder crop cultivated in both Spring and Autumn seasons across irrigated Punjab districts.</p>
+            <a href="pages/crops.html#maize-card" class="btn btn-sm btn-aabkhet-outline">View Maize Guide</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT AABKHET SECTION ==================== -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="aabkhet-card p-4 p-lg-5">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <span class="section-badge">University ICT Project</span>
+            <h2 class="mb-3" data-i18n="sec_about_title">About AabKhet</h2>
+            <p class="text-muted">
+              <strong>AabKhet</strong> (meaning <em>"Water &amp; Field"</em>) is an educational agricultural decision-support web application designed for small and medium-sized farmers in Punjab, Pakistan.
+            </p>
+            <p class="text-muted mb-0">
+              Developed as a first-semester university ICT project using clean HTML5, CSS3, Bootstrap 5, Chart.js, and Vanilla JavaScript, AabKhet brings together irrigation guidance, local Pakistani land unit conversions, crop care information, water logging, and an interactive quiz in one accessible interface.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="pages/water-tracker.html" class="btn btn-aabkhet-primary w-100 mb-2">
+              <i class="fa-solid fa-plus-circle me-2"></i>Log Water Usage
+            </a>
+            <a href="pages/quiz.html" class="btn btn-aabkhet-outline w-100">
+              <i class="fa-solid fa-graduation-cap me-2"></i>Start Learning Quiz
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer-aabkhet">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h5><i class="fa-solid fa-droplet me-2"></i>AabKhet</h5>
+          <p class="small text-light mb-2" data-i18n="footer_tagline">Smart Water Management for Better Farming.</p>
+          <p class="small text-light opacity-75 mb-0" data-i18n="footer_project_note">
+            First-Semester University ICT Project — Designed for small and medium-sized farmers in Punjab, Pakistan.
+          </p>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h5>Quick Navigation</h5>
+          <ul class="list-unstyled mb-0">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pages/dashboard.html">Dashboard</a></li>
+            <li><a href="pages/irrigation.html">Irrigation Calculator</a></li>
+            <li><a href="pages/converter.html">Unit Converter</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h5>Learning &amp; Tracking</h5>
+          <ul class="list-unstyled mb-0">
+            <li><a href="pages/crops.html">Crop Information</a></li>
+            <li><a href="pages/quiz.html">Agriculture Quiz</a></li>
+            <li><a href="pages/water-tracker.html">Water Usage Tracker</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-light opacity-25 my-4">
+      <div class="text-center small opacity-75">
+        &copy; 2026 AabKhet – Smart Irrigation &amp; Water Management System. Educational ICT Project.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Shared JS -->
+  <script src="js/main.js"></script>
+</body>
+</html>
